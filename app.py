@@ -519,11 +519,17 @@ with st.sidebar:
 
     st.markdown("### Gemini connection")
 
-    api_key = st.text_input(
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = ""
+
+    if not api_key:
+        api_key = st.text_input(
         "Gemini API key",
         type="password",
         placeholder="Paste your Google AI Studio key"
-    )
+        )
 
     st.caption(
         "Get your API key from Google AI Studio."
@@ -723,7 +729,7 @@ with right:
 
     chapter = st.text_input(
         "Chapter / topic (optional)",
-        placeholder="e.g. Matter in Our Surroundings"
+        placeholder="e.g. Matter in Our Surrounding"
     )
 
     st.markdown(
